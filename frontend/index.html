@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Bot Dashboard</title>
+    <meta name="description"
+        content="Control your Minecraft bot with AI-powered commands through a Minecraft-themed web dashboard">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background particles -->
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="header-title">
+                <h1>MCP Bot Dashboard</h1>
+                <span class="subtitle">Powered by Groq AI × MCP</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot"></span>
+                <span class="status-text">Connecting...</span>
+            </div>
+            <div class="tool-count" id="toolCount">
+                <span class="tool-number">0</span> tools
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="dashboard">
+        <!-- Left: Viewer Panel -->
+        <section class="viewer-panel">
+            <div class="panel-header">
+                <span>Bot POV — Prismarine Viewer</span>
+                <button class="btn-icon" onclick="reloadViewer()" title="Reload viewer"><i
+                        class="fas fa-rotate-right"></i></button>
+            </div>
+            <div class="viewer-container">
+                <iframe id="viewerFrame" src="http://localhost:3000" frameborder="0" allowfullscreen></iframe>
+                <div class="viewer-overlay" id="viewerOverlay">
+                    <div class="viewer-loading">
+                        <div class="block-spinner"></div>
+                        <p>Loading Bot View...</p>
+                        <span class="loading-hint">Make sure the bot is connected to a Minecraft server</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right: Command Panel -->
+        <section class="command-panel">
+            <div class="panel-header">
+                <span class="panel-icon"><i class="fas fa-terminal"></i></span>
+                <span>Command Center</span>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-welcome">
+                  
+                    <h3>Minecraft Bot </h3>
+                    <p>Send natural language commands to control your bot. The AI will figure out which tool to use.</p>
+                    <div class="example-commands">
+                        <span class="example-label">Try saying:</span>
+                        <button class="example-btn" onclick="sendExample(this)">"Get bot status"</button>
+                        <button class="example-btn" onclick="sendExample(this)">"What's in my inventory?"</button>
+                        <button class="example-btn" onclick="sendExample(this)">"Move to 100 64 100"</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions" id="quickActions">
+                <button class="quick-btn" onclick="quickCommand('get bot status')">
+                    Status
+                </button>
+                <button class="quick-btn" onclick="quickCommand('show inventory')">
+                    Inventory
+                </button>
+                <button class="quick-btn" onclick="quickCommand('who is nearby')">
+                    Nearby
+                </button>
+                <button class="quick-btn" onclick="quickCommand('stop guarding')">
+                    Stop Guard
+                </button>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="commandInput" placeholder="Tell the bot what to do..." autocomplete="off"
+                        maxlength="500">
+                    <button class="send-btn" id="sendBtn" onclick="sendCommand()">
+                        <span class="send-icon"><i class="fas fa-paper-plane"></i></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
